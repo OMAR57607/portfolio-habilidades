@@ -2,7 +2,9 @@ import { THEME_EVENT } from './theme.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EMAIL = 'desable9@gmail.com';
-const WHATSAPP_URL = 'https://wa.me/522227703715';
+// Abre el chat con un mensaje breve ya escrito (el mismo del botón de la portada).
+const WHATSAPP_MESSAGE = 'Hola, vi el sitio de Mekanotek y me gustaría platicar de un proyecto.';
+const WHATSAPP_URL = `https://wa.me/522227703715?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const GITHUB_URL = 'https://github.com/OMAR57607';
 
 // Búsqueda sin distinguir mayúsculas ni acentos: "ingenieria" encuentra "Ingeniería".
