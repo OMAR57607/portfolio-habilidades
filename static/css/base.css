@@ -107,14 +107,14 @@ ol {
     border-radius: 4px;
 }
 
-/* Indicador de Progreso de Scroll */
+/* Indicador de Progreso de Scroll: la firma de la marca, del engrane al circuito */
 .scroll-indicator {
     position: fixed;
     top: 0;
     left: 0;
     height: 2px;
     width: 100%;
-    background: var(--primary-color);
+    background: var(--signature);
     z-index: 200;
     /* Se escala en vez de cambiar el ancho: no provoca reflow al hacer scroll */
     transform: scaleX(0);
@@ -158,9 +158,9 @@ ol {
     border: 1px solid transparent;
     border-radius: var(--radius-md);
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
-    letter-spacing: -0.005em;
+    letter-spacing: 0.01em;
     line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
@@ -222,28 +222,55 @@ ol {
     border-top: 1px solid var(--border-color);
 }
 
+/* Etiqueta de sección: una pista de circuito que termina en su nodo, con el
+   tracking abierto de «TEK» */
 .section-tag {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0;
     margin-bottom: 18px;
-    color: var(--text-dark);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 500;
+    color: var(--accent-text);
+    font-family: var(--font-title);
+    font-size: 0.74rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.24em;
+}
+
+.section-tag::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+    order: -2;
+}
+
+/* El nodo va entre la pista y el texto */
+.section-tag::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin: 0 14px 0 -1px;
+    border-radius: 50%;
+    background: currentColor;
+    order: -1;
 }
 
 .section-title {
     font-family: var(--font-title);
-    font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+    font-size: clamp(1.75rem, 4.2vw, 2.8rem);
     font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
     max-width: 22ch;
     margin-bottom: 16px;
     text-wrap: balance;
+}
+
+/* Dos pesos, como el logotipo: «MEKANO» firme y blanco, «TEK» ligero y cian */
+.tek {
+    color: var(--accent-text);
+    font-weight: 400;
 }
 
 .section-desc {
@@ -331,12 +358,12 @@ ol {
     background: var(--bg-raised);
 }
 
-/* La franja de señalización abre el pie */
+/* La firma de la marca abre el pie */
 .main-footer::before {
     content: '';
     display: block;
-    height: 6px;
-    background: var(--hazard);
+    height: 2px;
+    background: var(--signature);
 }
 
 .footer-container {
@@ -354,14 +381,18 @@ ol {
 .footer-brand {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.footer-brand .brand-mark {
+    width: 34px;
 }
 
 .footer-role {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    flex-basis: 100%;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
 }
 
 .footer-legal {

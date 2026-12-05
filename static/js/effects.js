@@ -61,7 +61,9 @@ function initCountUp() {
         const start = performance.now();
 
         const tick = (now) => {
-            const t = Math.min((now - start) / COUNT_MS, 1);
+            // El primer frame de rAF trae una marca de tiempo anterior a `start`:
+            // sin el piso en 0, t sale negativo y se pinta «-0» o «-$1».
+            const t = Math.min(Math.max((now - start) / COUNT_MS, 0), 1);
             // Desaceleración cúbica: arranca rápido y se asienta en la cifra.
             const eased = 1 - Math.pow(1 - t, 3);
             el.textContent = format.format(Math.round(target * eased));

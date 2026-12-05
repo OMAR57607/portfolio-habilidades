@@ -1,15 +1,10 @@
-/* Fuentes autoalojadas (licencia SIL OFL 1.1). `swap` evita texto invisible. */
+/* Fuentes autoalojadas (licencia SIL OFL 1.1). `swap` evita texto invisible.
+   Montserrat es la geometría del logotipo MEKANOTEK: una sola familia variable
+   (100–900) cubre títulos, interfaz y texto corrido. JetBrains Mono queda solo
+   para lo que es código: la consola del simulador y las etiquetas de stack. */
 @font-face {
-    font-family: 'Archivo Expanded';
-    src: url('../fonts/archivo-expanded-latin.woff2') format('woff2');
-    font-weight: 500 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Inter';
-    src: url('../fonts/inter-latin.woff2') format('woff2');
+    font-family: 'Montserrat';
+    src: url('../fonts/montserrat-latin.woff2') format('woff2');
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
@@ -23,118 +18,130 @@
     font-display: swap;
 }
 
-/* Identidad: «plano de taller».
-   El fondo es el azul petróleo del emblema, con retícula de plano técnico; el
-   acento es el ámbar de la señalización de seguridad del piso de servicio, y
-   la franja diagonal de esa señalización es el único adorno de la página.
+/* Identidad: MEKANOTEK, «engrane + circuito».
+   El monograma une dos mitades: el naranja del engrane (lo mecánico, la
+   operación del taller) y el cian del circuito (lo digital, el software).
+   Fondo carbón del logotipo, tinta blanca para «MEKANO» y cian ligero para
+   «TEK». El único adorno de la página es esa unión: una línea que pasa del
+   naranja al cian y termina en un nodo de circuito.
    Ningún color se escribe fuera de estos tokens. */
 :root {
     color-scheme: dark;
 
-    --bg-color: #0c2229;
-    --bg-raised: #0f2931;
-    --card-bg: #12303a;
-    --card-bg-hover: #153844;
-    --border-color: rgba(202, 232, 232, 0.13);
-    --border-strong: rgba(202, 232, 232, 0.28);
-    --grid-line: rgba(202, 232, 232, 0.05);
+    /* Colores de marca tal cual (monograma y logotipo) */
+    --brand-orange: #d2632b;
+    --brand-cyan: #1fb3d5;
+    --brand-ink: #ffffff;
 
-    /* Ámbar de seguridad: relleno de botones, barras y señalización */
-    --primary-rgb: 245 167 10;
+    --bg-color: #1b1b1c;
+    --bg-raised: #212123;
+    --card-bg: #252527;
+    --card-bg-hover: #2b2b2e;
+    --border-color: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --grid-line: rgba(255, 255, 255, 0.035);
+
+    /* Cian del circuito: botones, enlaces, foco y señal de «digital» */
+    --primary-rgb: 31 179 213;
     --primary-color: rgb(var(--primary-rgb));
-    --primary-hover: #ffbe3b;
+    --primary-hover: #52c8e4;
     --primary-glow: rgb(var(--primary-rgb) / 0.3);
     --primary-soft: rgb(var(--primary-rgb) / 0.1);
-    --border-glow: rgb(var(--primary-rgb) / 0.42);
-    /* Tinta que va SOBRE el ámbar: el blanco no alcanza contraste ahí */
-    --on-primary: #10242a;
-    /* Degradado del nombre en la portada (texto grande: basta 3:1) */
-    --display-from: #f8bb42;
-    --display-to: #ff8a3d;
-    /* Luz fría secundaria del fondo, tomada del emblema */
-    --glow-cool-rgb: 64 196 214;
+    --border-glow: rgb(var(--primary-rgb) / 0.4);
+    /* Tinta SOBRE el cian: 7.1:1 (9.1:1 en hover) */
+    --on-primary: #0d1a1e;
+    /* Cian legible como texto: 7.9:1 sobre el carbón, 7.0:1 sobre tarjeta */
+    --accent-text: #2fbfe0;
 
-    --text-main: #eaf2ef;
-    --text-muted: #adc4c4;
-    /* Texto terciario: 6.0:1 sobre el fondo oscuro (cumple AA). */
-    --text-dark: #8aa5a6;
+    /* Naranja del engrane: la operación, los resultados medidos */
+    --orange-rgb: 210 99 43;
+    --orange-soft: rgb(var(--orange-rgb) / 0.12);
+    /* Naranja legible como texto: 5.8:1 sobre el carbón, 5.2:1 sobre tarjeta */
+    --orange-text: #e8763d;
 
-    /* Ámbar legible como texto sobre el petróleo */
-    --accent-text: #f8bb42;
+    /* La firma de la marca: del engrane al circuito */
+    --signature: linear-gradient(90deg, var(--brand-orange) 0%, var(--brand-orange) 38%, var(--brand-cyan) 62%, var(--brand-cyan) 100%);
+
+    --text-main: #f4f4f5;
+    --text-muted: #b6b6bb;
+    /* Texto terciario: 5.4:1 sobre el fondo y 4.8:1 sobre tarjeta (AA). */
+    --text-dark: #909096;
 
     /* Vidrio de la cápsula de navegación y velo de los diálogos */
-    --nav-glass: rgba(15, 41, 49, 0.74);
-    --nav-glass-solid: rgba(15, 41, 49, 0.93);
-    --scrim: rgba(6, 20, 25, 0.66);
+    --nav-glass: rgba(33, 33, 35, 0.72);
+    --nav-glass-solid: rgba(33, 33, 35, 0.94);
+    --scrim: rgba(10, 10, 11, 0.66);
 
-    /* Colores de estado (simulador, impacto, "en producción") */
-    --ok-rgb: 95 211 154;
+    /* Colores de estado (simulador, «en uso») */
+    --ok-rgb: 88 212 150;
     --ok-color: rgb(var(--ok-rgb));
     --ok-soft: rgb(var(--ok-rgb) / 0.1);
     --ok-border: rgb(var(--ok-rgb) / 0.3);
-    --warn-color: #f8bb42;
-    --danger-color: #ff8177;
-    --orange-color: #ff9d57;
+    --warn-color: #f0b23e;
+    --danger-color: #ff7f72;
+    --orange-color: #f08a4b;
     --violet-color: #b7a4ff;
 
-    --font-title: 'Archivo Expanded', 'Archivo', 'Inter', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-title: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 16px;
+    /* Esquinas firmes, como el trazo del monograma */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
 
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --transition-smooth: 0.25s var(--ease-out);
-    --shadow-premium: 0 24px 60px -30px rgba(2, 12, 16, 0.9);
-    --shadow-glow: 0 10px 30px -12px rgb(var(--primary-rgb) / 0.55);
-
-    /* Franja de señalización del taller */
-    --hazard: repeating-linear-gradient(-45deg, var(--primary-color) 0 10px, var(--on-primary) 10px 20px);
+    --shadow-premium: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+    --shadow-glow: 0 10px 30px -12px rgb(var(--primary-rgb) / 0.6);
 
     --page-max: 1180px;
     --page-gutter: clamp(20px, 4vw, 32px);
     --header-h: 84px;
 }
 
-/* Tema claro: el papel verdoso de una orden de servicio, con tinta petróleo */
+/* Tema claro: papel frío con tinta carbón; los acentos bajan de tono para
+   seguir siendo legibles como texto. El monograma conserva sus colores. */
 .light-theme {
     color-scheme: light;
 
-    --bg-color: #e7eeeb;
-    --bg-raised: #dfe8e4;
-    --card-bg: #f7faf8;
-    --card-bg-hover: #ffffff;
-    --border-color: rgba(16, 36, 42, 0.14);
-    --border-strong: rgba(16, 36, 42, 0.32);
-    --grid-line: rgba(16, 36, 42, 0.055);
+    --brand-ink: #1d1d1d;
+    --brand-cyan: #1aa6c8;
 
-    --primary-glow: rgb(var(--primary-rgb) / 0.32);
-    --primary-soft: rgb(var(--primary-rgb) / 0.16);
-    --border-glow: rgb(var(--primary-rgb) / 0.7);
-    --display-from: #c77700;
-    --display-to: #9c5200;
-    --glow-cool-rgb: 20 120 140;
+    --bg-color: #f3f4f5;
+    --bg-raised: #eaecee;
+    --card-bg: #ffffff;
+    --card-bg-hover: #fbfcfc;
+    --border-color: rgba(29, 29, 29, 0.12);
+    --border-strong: rgba(29, 29, 29, 0.28);
+    --grid-line: rgba(29, 29, 29, 0.05);
 
-    --text-main: #10242a;
-    --text-muted: #3d565b;
-    /* Texto terciario: 5.0:1 sobre el papel (cumple AA). */
-    --text-dark: #51696d;
+    --primary-glow: rgb(var(--primary-rgb) / 0.3);
+    --primary-soft: rgb(var(--primary-rgb) / 0.12);
+    --border-glow: rgb(var(--primary-rgb) / 0.55);
+    /* Cian oscuro como texto: 4.8:1 sobre el papel, 5.3:1 sobre blanco */
+    --accent-text: #0a7590;
 
-    /* Sobre papel el ámbar no se lee: el texto de acento baja a ocre oscuro */
-    --accent-text: #8a4f00;
+    --orange-soft: rgb(var(--orange-rgb) / 0.12);
+    /* Naranja oscuro como texto: 5.1:1 sobre el papel */
+    --orange-text: #ae4818;
 
-    --nav-glass: rgba(247, 250, 248, 0.76);
-    --nav-glass-solid: rgba(247, 250, 248, 0.95);
-    --scrim: rgba(16, 36, 42, 0.42);
+    --text-main: #1d1d1d;
+    --text-muted: #474b50;
+    /* Texto terciario: 5.5:1 sobre el papel (AA). */
+    --text-dark: #5e6369;
 
-    --ok-rgb: 10 112 72;
-    --warn-color: #8a4f00;
+    --nav-glass: rgba(255, 255, 255, 0.74);
+    --nav-glass-solid: rgba(255, 255, 255, 0.95);
+    --scrim: rgba(29, 29, 29, 0.42);
+
+    --ok-rgb: 10 120 76;
+    --warn-color: #8a5a00;
     --danger-color: #b3261e;
     --orange-color: #a34a00;
     --violet-color: #5a3fc0;
 
-    --shadow-premium: 0 24px 50px -32px rgba(16, 36, 42, 0.45);
+    --shadow-premium: 0 24px 50px -32px rgba(29, 29, 29, 0.4);
     --shadow-glow: 0 10px 26px -14px rgb(var(--primary-rgb) / 0.8);
 }

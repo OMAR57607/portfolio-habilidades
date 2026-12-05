@@ -2,7 +2,7 @@
    portada; aquí solo hay atmósfera quieta, respuesta al cursor y la transición
    de tema. */
 
-/* ---------- Luz de fondo: ámbar de taller y un frío tomado del emblema ---------- */
+/* ---------- Luz de fondo: cian del circuito a la derecha, naranja del engrane a la izquierda ---------- */
 .aurora {
     position: absolute;
     inset: 0 0 auto 0;
@@ -25,13 +25,13 @@
 .aurora-blob.is-a {
     top: -420px;
     right: -180px;
-    background: radial-gradient(circle, rgb(var(--primary-rgb) / 0.2) 0%, rgb(var(--primary-rgb) / 0.05) 40%, transparent 68%);
+    background: radial-gradient(circle, rgb(var(--primary-rgb) / 0.13) 0%, rgb(var(--primary-rgb) / 0.035) 40%, transparent 68%);
 }
 
 .aurora-blob.is-b {
     top: -260px;
     left: -340px;
-    background: radial-gradient(circle, rgb(var(--glow-cool-rgb) / 0.16) 0%, rgb(var(--glow-cool-rgb) / 0.04) 42%, transparent 68%);
+    background: radial-gradient(circle, rgb(var(--orange-rgb) / 0.1) 0%, rgb(var(--orange-rgb) / 0.03) 42%, transparent 68%);
 }
 
 /* ---------- Grano: quita el aspecto plano de los degradados ---------- */
@@ -78,7 +78,7 @@
 
 /* ---------- Franja de tecnologías ---------- */
 .marquee {
-    margin-top: 8px;
+    margin-top: clamp(40px, 6vw, 64px);
     padding: 22px 0;
     border-block: 1px solid var(--border-color);
 }
@@ -92,15 +92,26 @@
     gap: 10px clamp(20px, 3.4vw, 40px);
 }
 
+/* Cada tecnología lleva el nodo de circuito del monograma */
 .marquee-item {
     display: flex;
     align-items: center;
+    gap: 10px;
     color: var(--text-muted);
     font-family: var(--font-title);
-    font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: clamp(0.82rem, 1.5vw, 0.98rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     white-space: nowrap;
+}
+
+.marquee-item::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-cyan);
 }
 
 /* ---------- Cambio de tema con revelado circular (View Transitions) ---------- */
@@ -117,9 +128,9 @@
 /* ---------- Títulos y pie a gran escala ---------- */
 #contacto .section-title {
     max-width: none;
-    font-size: clamp(2.2rem, 7.4vw, 5.4rem);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
+    font-size: clamp(2.1rem, 6.6vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
 }
 
 .footer-giant {
@@ -129,14 +140,20 @@
     overflow: hidden;
     color: transparent;
     font-family: var(--font-title);
-    font-size: min(9.2vw, 7.2rem);
-    font-weight: 900;
+    font-size: min(12.4vw, 9.6rem);
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -0.055em;
+    letter-spacing: 0;
     white-space: nowrap;
     -webkit-text-stroke: 1px var(--text-dark);
-    opacity: 0.45;
+    opacity: 0.5;
     user-select: none;
+}
+
+/* El logotipo a escala de pie: «TEK» ligero y con el trazo en cian */
+.footer-giant span {
+    font-weight: 300;
+    -webkit-text-stroke-color: var(--brand-cyan);
 }
 
 /* ---------- Aparición escalonada dentro de las retículas ---------- */

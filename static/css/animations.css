@@ -27,6 +27,29 @@
     to { transform: translateY(0); }
 }
 
+/* El engrane fantasma se asienta: un diente de giro (30°) mientras aparece */
+@keyframes gearSettle {
+    from {
+        opacity: 0;
+        transform: rotate(-30deg);
+    }
+}
+
+/* Las dos mitades del monograma llegan desde su lado y se encuentran */
+@keyframes halfInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-6%);
+    }
+}
+
+@keyframes halfInRight {
+    from {
+        opacity: 0;
+        transform: translateX(6%);
+    }
+}
+
 @keyframes themeReveal {
     from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0%)); }
     to { clip-path: circle(150vmax at var(--vt-x, 100%) var(--vt-y, 0%)); }
@@ -62,9 +85,10 @@
 }
 
 .hero-title.fade-in-up { animation-delay: 0.08s; }
+.hero-byline.fade-in-up { animation-delay: 0.12s; }
 .hero-desc.fade-in-up { animation-delay: 0.16s; }
 .hero-actions.fade-in-up { animation-delay: 0.24s; }
-.impact-panel.fade-in-up { animation-delay: 0.3s; }
+.impact-band.fade-in-up { animation-delay: 0.3s; }
 
 /* Aparición al hacer scroll (IntersectionObserver en effects.js) */
 /* El estado de reposo es VISIBLE: la sección solo se asienta unos píxeles.

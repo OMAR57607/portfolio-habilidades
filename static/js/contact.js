@@ -14,7 +14,7 @@ export function initContact() {
             const email = document.getElementById('form-email').value.trim();
             const message = document.getElementById('form-msg').value.trim();
 
-            const text = `Hola Omar, soy ${name}.\n\n${message}\n\nMi correo de contacto: ${email}\n— Enviado desde tu portfolio web`;
+            const text = `Hola, soy ${name}.\n\n${message}\n\nMi correo de contacto: ${email}\n— Enviado desde el sitio de Mekanotek`;
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
             // Abrir WhatsApp (app o Web); si el navegador bloquea la pestaña, navegar directo.

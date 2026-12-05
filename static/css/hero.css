@@ -1,10 +1,10 @@
 /* Hero Section */
 .hero-section {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-    gap: clamp(36px, 5vw, 72px);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(28px, 4vw, 64px);
     align-items: center;
-    padding: calc(var(--header-h) + 56px) 0 56px;
+    padding: calc(var(--header-h) + 56px) 0 48px;
 }
 
 .hero-content {
@@ -48,13 +48,23 @@
     margin-bottom: 26px;
 }
 
+/* La marca protagoniza la portada, compuesta como el logotipo en una sola
+   línea: «MEKANO» firme en tinta y «TEK» ligero en cian */
 .hero-name {
     display: block;
     font-family: var(--font-title);
-    font-size: clamp(2.9rem, 9vw, 7.2rem);
-    font-weight: 900;
-    line-height: 0.92;
-    letter-spacing: -0.055em;
+    font-size: clamp(2.6rem, 6.6vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hero-name .tek {
+    color: var(--brand-cyan);
+    font-weight: 300;
+    letter-spacing: 0.01em;
 }
 
 /* Cada línea del nombre sube desde detrás de su propio recorte */
@@ -70,33 +80,62 @@
     animation: wordRise 1s var(--ease-out) backwards;
 }
 
-.hero-line + .hero-line .hero-word {
+.hero-word + .hero-word {
     animation-delay: 0.12s;
 }
 
-.highlight-name {
-    background-image: linear-gradient(100deg, var(--display-from) 0%, var(--display-to) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    /* El recorte del degradado necesita espacio a la derecha del último trazo */
-    padding-right: 0.06em;
-}
-
 .hero-role {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 0;
     margin-top: 22px;
     color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: clamp(0.84rem, 1.7vw, 1rem);
+    font-family: var(--font-title);
+    font-size: clamp(0.8rem, 1.6vw, 0.98rem);
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
 }
 
-.hero-role .amp {
-    color: var(--accent-text);
+.hero-role > span {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Separador con el naranja del engrane, como el cruce de la M. Va antes de
+   cada servicio (no después): si la línea se parte, no queda colgando. */
+.hero-role > span + span::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    margin: 0 0.9em 0 0.7em;
+    border-radius: 50%;
+    background: var(--orange-text);
+}
+
+/* Firma: quién está detrás de la marca, precedida por la línea de la firma */
+.hero-byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    color: var(--text-muted);
+    font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+    line-height: 1.45;
+}
+
+.hero-byline strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.hero-byline-mark {
+    width: 40px;
+    height: 2px;
+    flex-shrink: 0;
+    background: var(--signature);
 }
 
 .hero-desc {
@@ -120,41 +159,137 @@
     margin-bottom: 0;
 }
 
-/* Panel de resultados medibles */
-.impact-panel {
+/* ---------- Monograma a gran escala ---------- */
+.hero-visual {
     position: relative;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-mark {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    overflow: visible;
+    color: var(--brand-cyan);
+}
+
+/* El engrane se completa detrás de la M: mismo centro y mismos 12 dientes
+   (cada 30°) que la mitad naranja, apenas insinuado */
+.hero-gear {
+    transform-box: view-box;
+    transform-origin: 474px 282px;
+    fill: none;
+    stroke: var(--brand-orange);
+    opacity: 0.16;
+    animation: gearSettle 1.6s var(--ease-out) 0.2s backwards;
+}
+
+.gear-teeth {
+    stroke-width: 61;
+    /* Circunferencia 2π·443.5 ≈ 2786.6 → 12 dientes de 232.2 */
+    stroke-dasharray: 92 140.2;
+    stroke-dashoffset: 46;
+}
+
+.gear-ring {
+    stroke-width: 4;
+}
+
+.gear-ring.is-inner {
+    stroke-dasharray: 3 14;
+    stroke-width: 3;
+}
+
+/* Pistas de circuito que salen de la columna derecha y terminan en nodo */
+.hero-traces {
+    fill: none;
+    stroke: var(--brand-cyan);
+    stroke-width: 7;
+    stroke-linejoin: round;
+    opacity: 0.45;
+}
+
+.hero-traces circle {
+    fill: var(--bg-color);
+    stroke-width: 6;
+}
+
+/* Las dos mitades llegan desde su lado y se encuentran en el cruce */
+.hero-half {
+    transform-box: fill-box;
+    animation: halfInLeft 1s var(--ease-out) 0.15s backwards;
+}
+
+.hero-half.is-circuit {
+    animation-name: halfInRight;
+}
+
+.hero-visual-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    color: var(--text-dark);
+    font-family: var(--font-title);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.hero-visual-caption > span:first-child {
+    color: var(--orange-text);
+}
+
+.hero-visual-plus {
+    color: var(--text-dark);
+    letter-spacing: 0;
+}
+
+/* ---------- Banda de resultados medidos ---------- */
+.impact-band {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+        'head head'
+        'compare stats';
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-premium), 0 0 80px -40px var(--primary-glow);
+    box-shadow: var(--shadow-premium);
     overflow: hidden;
 }
 
-/* Franja de señalización del taller: remata el panel de resultados */
-.impact-panel::before {
+/* La firma de la marca remata la banda */
+.impact-band::before {
     content: '';
-    display: block;
-    height: 6px;
-    background: var(--hazard);
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--signature);
 }
 
 .impact-panel-head {
+    grid-area: head;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 22px;
+    padding: 16px clamp(20px, 3vw, 30px) 14px;
     border-bottom: 1px solid var(--border-color);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    font-family: var(--font-title);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
 }
 
 .impact-kicker {
-    color: var(--text-dark);
+    color: var(--orange-text);
 }
 
 .impact-live {
@@ -165,18 +300,19 @@
 }
 
 .impact-compare {
-    padding: 24px 22px 22px;
+    grid-area: compare;
+    padding: 24px clamp(20px, 3vw, 30px) 22px;
 }
 
 .impact-title {
     margin-bottom: 20px;
-    font-size: 0.98rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
 }
 
 .compare-row {
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 52px minmax(0, 1fr);
     grid-template-areas:
         'label value'
         'track track';
@@ -188,9 +324,9 @@
 .compare-label {
     grid-area: label;
     color: var(--text-dark);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.1em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
 }
 
@@ -200,15 +336,15 @@
     color: var(--text-muted);
     font-family: var(--font-title);
     font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1;
 }
 
 .compare-row.is-now .compare-value {
-    color: var(--text-main);
-    font-size: 2.1rem;
-    font-weight: 900;
+    color: var(--accent-text);
+    font-size: 2.2rem;
+    font-weight: 800;
 }
 
 .compare-track {
@@ -216,22 +352,23 @@
     display: block;
     height: 10px;
     background: var(--bg-color);
-    border-radius: 3px;
+    border-radius: 2px;
     overflow: hidden;
 }
 
 .compare-bar {
     display: block;
     height: 100%;
-    border-radius: 3px;
+    border-radius: 2px;
     transform-origin: left center;
     animation: barGrow 1.1s var(--ease-out) 0.5s backwards;
 }
 
-/* Las barras están a escala real: 180 min frente a 15 min (8.33 %) */
+/* Las barras están a escala real: 180 min frente a 15 min (8.33 %).
+   Antes: el proceso manual (naranja, operación); hoy: el sistema (cian). */
 .compare-bar.is-before {
     width: 100%;
-    background: var(--border-strong);
+    background: rgb(var(--orange-rgb) / 0.55);
 }
 
 .compare-bar.is-now {
@@ -255,16 +392,18 @@
 }
 
 .impact-stats {
+    grid-area: stats;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
 }
 
 .stat-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 20px 22px 22px;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px clamp(20px, 3vw, 30px);
 }
 
 .stat-card + .stat-card {
@@ -273,32 +412,33 @@
 
 .stat-value {
     font-family: var(--font-title);
-    font-size: clamp(1.45rem, 2.4vw, 1.8rem);
-    font-weight: 900;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
     white-space: nowrap;
 }
 
 .stat-value small {
-    color: var(--accent-text);
-    font-size: 0.5em;
+    color: var(--orange-text);
+    font-size: 0.45em;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: 0.08em;
 }
 
 .stat-label {
     color: var(--text-muted);
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 500;
     line-height: 1.4;
 }
 
 .stat-note {
     color: var(--text-dark);
-    font-family: var(--font-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
 }
 
 /* Responsive scales */
@@ -309,8 +449,35 @@
         padding-top: calc(var(--header-h) + 36px);
     }
 
-    .impact-panel {
-        max-width: 560px;
+    /* En una sola columna el monograma pasa arriba, más contenido */
+    .hero-visual {
+        order: -1;
+        align-items: flex-start;
+    }
+
+    .hero-mark {
+        max-width: 260px;
+    }
+
+    .hero-name {
+        font-size: clamp(2.4rem, 11.5vw, 5.4rem);
+    }
+
+    .hero-visual-caption {
+        display: none;
+    }
+
+    .impact-band {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'head'
+            'compare'
+            'stats';
+    }
+
+    .impact-stats {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
     }
 }
 
@@ -331,6 +498,14 @@
 
     .hero-actions .btn-ghost {
         padding-inline: 4px;
+    }
+
+    .hero-mark {
+        max-width: 150px;
+    }
+
+    .hero-role {
+        letter-spacing: 0.14em;
     }
 }
 

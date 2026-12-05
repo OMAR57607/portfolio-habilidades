@@ -16,7 +16,8 @@
     --text-main: #000;
     --text-muted: #2b2b29;
     --text-dark: #4a4a46;
-    --accent-text: #6b3d00;
+    --accent-text: #0a5f75;
+    --orange-text: #8a3a12;
     --ok-color: #0b6b43;
     --ok-soft: #fff;
     --ok-border: #a3a39e;
@@ -29,7 +30,7 @@ body {
 }
 
 body::before,
-.impact-panel::before,
+.impact-band::before,
 .main-footer::before,
 .aurora,
 .grain,
@@ -59,7 +60,7 @@ body::before,
 .hero-section {
     min-height: 0;
     padding-top: 0;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr;
 }
 
 .hero-name {
@@ -83,7 +84,7 @@ body::before,
 .pattern-card,
 .skill-group,
 .about-highlight-item,
-.impact-panel,
+.impact-band,
 .section-header {
     break-inside: avoid;
 }
@@ -140,7 +141,7 @@ body::before,
     font-size: 9pt;
 }
 
-.impact-panel {
+.impact-band {
     max-width: none;
 }
 
@@ -171,10 +172,15 @@ body::before,
     break-inside: avoid;
 }
 
-.highlight-name {
-    background: none;
-    color: #10242a;
-    -webkit-text-fill-color: #10242a;
+/* En papel, el monograma y su banda no aportan; el nombre conserva sus dos pesos */
+.hero-visual,
+.impact-band::before {
+    display: none;
+}
+
+.hero-name .tek,
+.tek {
+    color: #0a5f75;
 }
 
 .hero-word {
