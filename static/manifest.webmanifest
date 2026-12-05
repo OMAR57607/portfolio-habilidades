@@ -3,6 +3,7 @@
   "short_name": "Mekanotek",
   "description": "Mekanotek, por Omar Fuentes: sistemas web, machine learning y analítica de datos.",
   "lang": "es-MX",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
