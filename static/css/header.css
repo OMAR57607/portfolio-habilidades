@@ -45,26 +45,40 @@
     text-decoration: none;
 }
 
-.nav-logo-img {
-    height: 32px;
-    width: 32px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
+/* Monograma: el engrane conserva su naranja; el circuito toma el cian del tema */
+.brand-mark {
+    width: 40px;
+    height: auto;
+    aspect-ratio: 810 / 537;
+    color: var(--brand-cyan);
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.logo-wrapper .brand-mark {
     transition: transform var(--transition-smooth);
 }
 
-.logo-wrapper:hover .nav-logo-img {
-    transform: rotate(-8deg) scale(1.06);
+.logo-wrapper:hover .brand-mark {
+    transform: scale(1.06);
 }
 
+/* Logotipo: «MEKANO» firme en tinta, «TEK» ligero en cian */
 .logo-wordmark {
-    color: var(--text-main);
+    color: var(--brand-ink);
     font-family: var(--font-title);
-    font-size: 0.9rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
     white-space: nowrap;
+}
+
+.logo-tek {
+    margin-left: 0.04em;
+    color: var(--brand-cyan);
+    font-weight: 400;
+    letter-spacing: 0.03em;
 }
 
 .nav-right-group {
@@ -188,13 +202,13 @@
 .contact-btn {
     margin-left: 8px;
     padding: 9px 16px;
-    background: var(--text-main);
-    color: var(--bg-color);
+    background: var(--primary-color);
+    color: var(--on-primary);
     font-weight: 600;
 }
 
 .contact-btn:hover {
-    background: var(--primary-color);
+    background: var(--primary-hover);
     color: var(--on-primary);
 }
 
@@ -268,8 +282,8 @@
         padding: 14px 16px;
         border: none;
         border-radius: 999px;
-        background: var(--text-main);
-        color: var(--bg-color);
+        background: var(--primary-color);
+        color: var(--on-primary);
     }
 }
 

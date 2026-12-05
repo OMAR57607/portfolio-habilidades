@@ -7,15 +7,15 @@
     <meta name="keywords" content="Omar Fuentes, Full Stack Developer, Python Developer, Node.js, Data Analyst, Machine Learning, scikit-learn, Django, FastAPI, Flask, Streamlit, Express, Pandas, Supabase, PostgreSQL, BDC, Automotriz, Programador Python, Automatización de Concesionarias, Taller Automotriz, Cotizaciones de Taller, Analítica BDC, Puebla">
     <meta name="author" content="Omar Fuentes">
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#0c2229" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#e7eeeb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1b1b1c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f3f4f5" media="(prefers-color-scheme: light)">
     <link rel="canonical" href="__SITE_URL__/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Omar Fuentes">
+    <meta property="og:site_name" content="Mekanotek · Omar Fuentes">
     <meta property="og:locale" content="es_MX">
-    <meta property="og:title" content="Omar Fuentes | Full Stack Developer &amp; Data/ML Analyst">
+    <meta property="og:title" content="Omar Fuentes · Mekanotek | Full Stack Developer &amp; Data/ML Analyst">
     <meta property="og:description" content="Sistemas web y herramientas de datos que hoy se usan a diario. Cotizaciones de taller de hasta 3 horas a 15 minutos promedio.">
     <meta property="og:url" content="__SITE_URL__/">
     <meta property="og:image" content="__SITE_URL__/static/og-image.png">
@@ -25,14 +25,15 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Omar Fuentes | Full Stack Developer &amp; Data/ML Analyst">
+    <meta name="twitter:title" content="Omar Fuentes · Mekanotek | Full Stack Developer &amp; Data/ML Analyst">
     <meta name="twitter:description" content="Software, machine learning y analítica de datos que corren en producción, construidos desde la operación real.">
     <meta name="twitter:image" content="__SITE_URL__/static/og-image.png">
     <meta name="twitter:image:alt" content="Omar Fuentes, Full Stack Developer y Data/ML Analyst: cotizaciones de taller de hasta 3 horas a 15 minutos promedio">
 
-    <title>Omar Fuentes | Full Stack Developer &amp; Data/ML Analyst</title>
+    <title>Omar Fuentes · Mekanotek | Full Stack Developer &amp; Data/ML Analyst</title>
 
     <!-- Favicons y manifiesto PWA -->
+    <link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
     <link rel="shortcut icon" href="/static/favicon.ico">
@@ -53,10 +54,9 @@
         })();
     </script>
 
-    <!-- Fuentes autoalojadas (Archivo, Inter, JetBrains Mono): sin terceros.
-         Se precargan las dos que pintan el primer pantallazo. -->
-    <link rel="preload" href="/static/fonts/archivo-expanded-latin.woff2?v=__ASSET_VERSION__" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/static/fonts/inter-latin.woff2?v=__ASSET_VERSION__" as="font" type="font/woff2" crossorigin>
+    <!-- Fuentes autoalojadas (Montserrat, JetBrains Mono): sin terceros.
+         Se precarga Montserrat, que pinta todo el primer pantallazo. -->
+    <link rel="preload" href="/static/fonts/montserrat-latin.woff2?v=__ASSET_VERSION__" as="font" type="font/woff2" crossorigin>
 
     <!-- Hojas de estilo por componente (enlazadas en paralelo, no encadenadas con @import).
          El sufijo ?v= cambia en cada despliegue: permite caché larga sin servir CSS viejo. -->
@@ -90,6 +90,11 @@
             "Python", "Django", "FastAPI", "Node.js", "scikit-learn", "Pandas",
             "Analítica BDC", "Concesionarias automotrices", "Toyota Way"
         ],
+        "brand": {
+            "@type": "Brand",
+            "name": "Mekanotek",
+            "logo": "__SITE_URL__/static/logo.png"
+        },
         "sameAs": [
             "https://github.com/OMAR57607",
             "https://www.facebook.com/share/18gQBhdY94/"
@@ -113,9 +118,9 @@
     <!-- Navigation Header -->
     <header class="main-header" id="header-nav">
         <div class="header-container">
-            <a href="#inicio" class="logo-wrapper" id="logo-link" aria-label="Omar Fuentes, ir al inicio">
-                <img src="/static/logo-mark.png" alt="" class="nav-logo-img" width="36" height="36">
-                <span class="logo-wordmark">Omar Fuentes</span>
+            <a href="#inicio" class="logo-wrapper" id="logo-link" aria-label="Mekanotek, Omar Fuentes: ir al inicio">
+                <svg class="brand-mark" viewBox="0 0 810 537" aria-hidden="true"><use href="#mk-mark"/></svg>
+                <span class="logo-wordmark" aria-hidden="true">MEKANO<span class="logo-tek">TEK</span></span>
             </a>
             <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
                 <a href="#sobre-mi" class="nav-link">Sobre mí</a>
@@ -166,7 +171,7 @@
                     <span class="badge-location"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Puebla, México</span>
                 </p>
                 <h1 class="hero-title fade-in-up">
-                    <span class="hero-name"><span class="hero-line"><span class="hero-word">Omar</span></span> <span class="hero-line"><span class="hero-word highlight-name">Fuentes</span></span></span>
+                    <span class="hero-name"><span class="hero-line"><span class="hero-word">Omar</span></span> <span class="hero-line"><span class="hero-word tek">Fuentes</span></span></span>
                     <span class="hero-role">Full Stack Developer <span class="amp">&amp;</span> Data/ML Analyst</span>
                 </h1>
                 <p class="hero-desc fade-in-up">
@@ -185,42 +190,65 @@
                 </div>
             </div>
 
-            <!-- Resultados medibles en la operación -->
-            <aside class="impact-panel fade-in-up" id="impacto" aria-label="Resultados medidos">
-                <div class="impact-panel-head">
-                    <span class="impact-kicker">Resultado medido</span>
-                    <span class="impact-live"><span class="status-dot is-ok" aria-hidden="true"></span> En uso</span>
-                </div>
-
-                <div class="impact-compare">
-                    <p class="impact-title">Tiempo de cotización en taller</p>
-                    <div class="compare-row">
-                        <span class="compare-label">Antes</span>
-                        <span class="compare-track"><span class="compare-bar is-before"></span></span>
-                        <span class="compare-value">hasta 3 h</span>
-                    </div>
-                    <div class="compare-row is-now">
-                        <span class="compare-label">Hoy</span>
-                        <span class="compare-track"><span class="compare-bar is-now"></span></span>
-                        <span class="compare-value"><span data-count="15">15</span> min</span>
-                    </div>
-                    <p class="impact-note"><svg class="icon" aria-hidden="true"><use href="#i-trending-down"/></svg> Promedio actual; hasta 12 veces más rápido que el proceso manual.</p>
-                </div>
-
-                <div class="impact-stats">
-                    <div class="stat-card">
-                        <span class="stat-value">+$<span data-count="1500">1,500</span> <small>MXN</small></span>
-                        <span class="stat-label">Ticket promedio por orden de servicio</span>
-                        <span class="stat-note">incremento estimado</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-value"><span data-count="7">7</span></span>
-                        <span class="stat-label">Sistemas propios en uso</span>
-                        <span class="stat-note">publicados y funcionando</span>
-                    </div>
-                </div>
-            </aside>
+            <!-- Monograma a gran escala: el engrane se completa detrás de la M y
+                 el circuito sale de su columna. Decorativo: la marca ya se nombra
+                 en la cabecera. -->
+            <div class="hero-visual" aria-hidden="true">
+                <svg class="hero-mark" viewBox="-30 -210 1040 980">
+                    <g class="hero-gear">
+                        <circle class="gear-teeth" cx="474" cy="282" r="443.5"/>
+                        <circle class="gear-ring" cx="474" cy="282" r="413"/>
+                        <circle class="gear-ring is-inner" cx="474" cy="282" r="368"/>
+                    </g>
+                    <g class="hero-traces">
+                        <path d="M810 150H880L930 100H985"/>
+                        <path d="M810 300H955"/>
+                        <path d="M810 450H890L940 500H985"/>
+                        <circle cx="985" cy="100" r="11"/>
+                        <circle cx="955" cy="300" r="11"/>
+                        <circle cx="985" cy="500" r="11"/>
+                    </g>
+                    <use class="hero-half is-gear" href="#mk-o" width="810" height="537"/>
+                    <use class="hero-half is-circuit" href="#mk-c" width="810" height="537"/>
+                </svg>
+                <p class="hero-visual-caption"><span>Engrane</span><span class="hero-visual-plus">+</span><span class="tek">circuito</span></p>
+            </div>
         </section>
+
+        <!-- Resultados medibles en la operación -->
+        <aside class="impact-band fade-in-up" id="impacto" aria-label="Resultados medidos">
+            <div class="impact-panel-head">
+                <span class="impact-kicker">Resultado medido</span>
+                <span class="impact-live"><span class="status-dot is-ok" aria-hidden="true"></span> En uso</span>
+            </div>
+            <div class="impact-compare">
+                <p class="impact-title">Tiempo de cotización en taller</p>
+                <div class="compare-row">
+                    <span class="compare-label">Antes</span>
+                    <span class="compare-track"><span class="compare-bar is-before"></span></span>
+                    <span class="compare-value">hasta 3 h</span>
+                </div>
+                <div class="compare-row is-now">
+                    <span class="compare-label">Hoy</span>
+                    <span class="compare-track"><span class="compare-bar is-now"></span></span>
+                    <span class="compare-value"><span data-count="15">15</span> min</span>
+                </div>
+                <p class="impact-note"><svg class="icon" aria-hidden="true"><use href="#i-trending-down"/></svg> Promedio actual; hasta 12 veces más rápido que el proceso manual.</p>
+            </div>
+
+            <div class="impact-stats">
+                <div class="stat-card">
+                    <span class="stat-value">+$<span data-count="1500">1,500</span> <small>MXN</small></span>
+                    <span class="stat-label">Ticket promedio por orden de servicio</span>
+                    <span class="stat-note">incremento estimado</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value"><span data-count="7">7</span></span>
+                    <span class="stat-label">Sistemas propios en uso</span>
+                    <span class="stat-note">publicados y funcionando</span>
+                </div>
+            </div>
+        </aside>
 
         <!-- Franja de tecnologías principales -->
         <div class="marquee" aria-label="Stack principal">
@@ -246,7 +274,7 @@
         <section class="section-container" id="sobre-mi">
             <header class="section-header">
                 <p class="section-tag">Mi historia</p>
-                <h2 class="section-title">Del piso del taller al código</h2>
+                <h2 class="section-title">Del piso del taller <span class="tek">al código</span></h2>
                 <p class="section-desc">No desarrollo para la operación desde fuera: trabajo dentro de ella, todos los días.</p>
             </header>
 
@@ -281,7 +309,7 @@
         <section class="section-container" id="proyectos">
             <header class="section-header">
                 <p class="section-tag">Mis desarrollos</p>
-                <h2 class="section-title">Proyectos destacados</h2>
+                <h2 class="section-title">Proyectos <span class="tek">destacados</span></h2>
                 <p class="section-desc">Sistemas que construí de principio a fin y que hoy están en línea.</p>
             </header>
 
@@ -569,7 +597,7 @@
         <section class="section-container" id="simulador">
             <header class="section-header">
                 <p class="section-tag">Simulador interactivo</p>
-                <h2 class="section-title">¿A qué cliente llamar primero?</h2>
+                <h2 class="section-title">¿A qué cliente <span class="tek">llamar primero?</span></h2>
                 <p class="section-desc">Así decide mi sistema de seguimiento a quién llamar y qué ofrecerle. Cambia los datos de un vehículo de ejemplo y mira el resultado al instante.</p>
             </header>
 
@@ -676,7 +704,7 @@
         <section class="section-container" id="ingenieria">
             <header class="section-header">
                 <p class="section-tag">Bajo el capó</p>
-                <h2 class="section-title">Cómo construyo mis sistemas</h2>
+                <h2 class="section-title">Cómo construyo <span class="tek">mis sistemas</span></h2>
                 <p class="section-desc">Lo que no se ve, pero hace que un sistema siga funcionando cuando lo usan muchas personas a la vez.</p>
             </header>
 
@@ -736,7 +764,7 @@
         <section class="section-container" id="habilidades">
             <header class="section-header">
                 <p class="section-tag">Tecnologías</p>
-                <h2 class="section-title">Habilidades &amp; stack</h2>
+                <h2 class="section-title">Habilidades <span class="tek">&amp; stack</span></h2>
                 <p class="section-desc">Las tecnologías con las que construyo, agrupadas por área.</p>
             </header>
 
@@ -854,7 +882,7 @@
         <section class="section-container" id="servicios">
             <header class="section-header">
                 <p class="section-tag">Servicios</p>
-                <h2 class="section-title">¿Qué puedo construir para ti?</h2>
+                <h2 class="section-title">¿Qué puedo construir <span class="tek">para ti?</span></h2>
                 <p class="section-desc">Soluciones probadas en la operación real de una concesionaria, adaptables a tu negocio.</p>
             </header>
 
@@ -903,7 +931,7 @@
         <section class="section-container" id="contacto">
             <header class="section-header">
                 <p class="section-tag">Conectemos</p>
-                <h2 class="section-title">¿Hablamos de tu proyecto?</h2>
+                <h2 class="section-title">¿Hablamos de <span class="tek">tu proyecto?</span></h2>
                 <p class="section-desc">¿Tienes alguna duda sobre mis sistemas o quieres colaborar en algún desarrollo? Escríbeme: respondo personalmente.</p>
             </header>
 
@@ -970,13 +998,14 @@
 
     <!-- Footer -->
     <footer class="main-footer">
-        <p class="footer-giant" aria-hidden="true">Omar Fuentes</p>
+        <p class="footer-giant" aria-hidden="true">MEKANO<span>TEK</span></p>
         <div class="footer-container">
             <div class="footer-brand">
-                <span class="logo-wordmark">Omar Fuentes</span>
-                <span class="footer-role">Full Stack Developer &amp; Data/ML Analyst</span>
+                <svg class="brand-mark" viewBox="0 0 810 537" aria-hidden="true"><use href="#mk-mark"/></svg>
+                <span class="logo-wordmark">MEKANO<span class="logo-tek">TEK</span></span>
+                <span class="footer-role">Omar Fuentes · Full Stack Developer &amp; Data/ML Analyst</span>
             </div>
-            <p>&copy; 2026 Omar Fuentes. Todos los derechos reservados.</p>
+            <p>&copy; 2026 Omar Fuentes · Mekanotek. Todos los derechos reservados.</p>
             <p class="footer-legal">Sitio con fines informativos y demostrativos. Las marcas mencionadas pertenecen a sus respectivos titulares.</p>
             <a href="#inicio" class="footer-top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg> Volver arriba</a>
         </div>

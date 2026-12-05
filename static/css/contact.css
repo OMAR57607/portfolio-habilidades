@@ -18,9 +18,9 @@
 .contact-info h3 {
     margin-bottom: 8px;
     font-family: var(--font-title);
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 .contact-info > p {
@@ -64,10 +64,10 @@
 
 .contact-link-text small {
     color: var(--text-dark);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
+    font-family: var(--font-title);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
 }
 
