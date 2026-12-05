@@ -39,7 +39,7 @@ portfolio-habilidades/
     ├── icons.svg            # Sprite de iconos SVG (el servidor lo incrusta en el HTML)
     ├── og-image.png         # Imagen de vista previa al compartir el enlace (1200×630)
     ├── logo.png             # Logotipo MEKANOTEK para fondo claro (datos estructurados)
-    ├── brand/               # Monograma y logotipo en SVG (oscuro, claro) y favicon.svg
+    ├── brand/               # Monograma y logotipo en SVG (oscuro, claro), favicon.svg e iconos de la app (app-icon-*.png)
     ├── manifest.webmanifest # Manifiesto PWA
     ├── app.js               # Punto de entrada: arranca todos los módulos
     ├── fonts/               # Montserrat (variable) y JetBrains Mono (woff2, SIL OFL)
