@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Omar Fuentes, desarrollador de software y analista de datos en Puebla. Creo sistemas web y herramientas de datos que hoy se usan a diario: cotizaciones de taller de hasta 3 horas a 15 minutos promedio.">
-    <meta name="keywords" content="Omar Fuentes, Full Stack Developer, Python Developer, Node.js, Data Analyst, Machine Learning, scikit-learn, Django, FastAPI, Flask, Streamlit, Express, Pandas, Supabase, PostgreSQL, BDC, Automotriz, Programador Python, Automatización de Concesionarias, Taller Automotriz, Cotizaciones de Taller, Analítica BDC, Puebla">
+    <meta name="description" content="Mekanotek, de Omar Fuentes (Puebla): sistemas web y herramientas de datos que hoy se usan a diario: cotizaciones de taller de hasta 3 horas a 15 minutos promedio.">
+    <meta name="keywords" content="Mekanotek, Omar Fuentes, Full Stack Developer, Python Developer, Node.js, Data Analyst, Machine Learning, scikit-learn, Django, FastAPI, Flask, Streamlit, Express, Pandas, Supabase, PostgreSQL, BDC, Automotriz, Programador Python, Automatización de Concesionarias, Taller Automotriz, Cotizaciones de Taller, Analítica BDC, Puebla">
     <meta name="author" content="Omar Fuentes">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#1b1b1c" media="(prefers-color-scheme: dark)">
@@ -13,24 +13,24 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Mekanotek · Omar Fuentes">
+    <meta property="og:site_name" content="Mekanotek">
     <meta property="og:locale" content="es_MX">
-    <meta property="og:title" content="Omar Fuentes · Mekanotek | Full Stack Developer &amp; Data/ML Analyst">
+    <meta property="og:title" content="Mekanotek | Sistemas web, datos y machine learning · por Omar Fuentes">
     <meta property="og:description" content="Sistemas web y herramientas de datos que hoy se usan a diario. Cotizaciones de taller de hasta 3 horas a 15 minutos promedio.">
     <meta property="og:url" content="__SITE_URL__/">
     <meta property="og:image" content="__SITE_URL__/static/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Omar Fuentes, Full Stack Developer y Data/ML Analyst: cotizaciones de taller de hasta 3 horas a 15 minutos promedio">
+    <meta property="og:image:alt" content="Mekanotek, por Omar Fuentes: cotizaciones de taller de hasta 3 horas a 15 minutos promedio">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Omar Fuentes · Mekanotek | Full Stack Developer &amp; Data/ML Analyst">
+    <meta name="twitter:title" content="Mekanotek | Sistemas web, datos y machine learning · por Omar Fuentes">
     <meta name="twitter:description" content="Software, machine learning y analítica de datos que corren en producción, construidos desde la operación real.">
     <meta name="twitter:image" content="__SITE_URL__/static/og-image.png">
-    <meta name="twitter:image:alt" content="Omar Fuentes, Full Stack Developer y Data/ML Analyst: cotizaciones de taller de hasta 3 horas a 15 minutos promedio">
+    <meta name="twitter:image:alt" content="Mekanotek, por Omar Fuentes: cotizaciones de taller de hasta 3 horas a 15 minutos promedio">
 
-    <title>Omar Fuentes · Mekanotek | Full Stack Developer &amp; Data/ML Analyst</title>
+    <title>Mekanotek | Sistemas web, datos y machine learning · por Omar Fuentes</title>
 
     <!-- Favicons y manifiesto PWA -->
     <link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg">
@@ -79,25 +79,35 @@
     <script type="application/ld+json" nonce="__CSP_NONCE__">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Omar Fuentes",
-        "url": "__SITE_URL__/",
-        "image": "__SITE_URL__/static/og-image.png",
-        "jobTitle": "Full Stack Developer & Data/ML Analyst",
-        "description": "Desarrollador full stack y analista de datos. Construye sistemas web, modelos de machine learning y analítica que corren en producción, con especialidad en la operación de concesionarias automotrices.",
-        "address": { "@type": "PostalAddress", "addressRegion": "Puebla", "addressCountry": "MX" },
-        "knowsAbout": [
-            "Python", "Django", "FastAPI", "Node.js", "scikit-learn", "Pandas",
-            "Analítica BDC", "Concesionarias automotrices", "Toyota Way"
-        ],
-        "brand": {
-            "@type": "Brand",
-            "name": "Mekanotek",
-            "logo": "__SITE_URL__/static/logo.png"
-        },
-        "sameAs": [
-            "https://github.com/OMAR57607",
-            "https://www.facebook.com/share/18gQBhdY94/"
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "__SITE_URL__/#mekanotek",
+                "name": "Mekanotek",
+                "url": "__SITE_URL__/",
+                "logo": "__SITE_URL__/static/logo.png",
+                "image": "__SITE_URL__/static/og-image.png",
+                "description": "Sistemas web, machine learning y analítica de datos que corren en producción, construidos desde la operación real de un taller automotriz.",
+                "address": { "@type": "PostalAddress", "addressRegion": "Puebla", "addressCountry": "MX" },
+                "founder": { "@id": "__SITE_URL__/#omar-fuentes" }
+            },
+            {
+                "@type": "Person",
+                "@id": "__SITE_URL__/#omar-fuentes",
+                "name": "Omar Fuentes",
+                "jobTitle": "Full Stack Developer & Data/ML Analyst",
+                "description": "Desarrollador full stack y analista de datos. Construye sistemas web, modelos de machine learning y analítica que corren en producción, con especialidad en la operación de concesionarias automotrices.",
+                "address": { "@type": "PostalAddress", "addressRegion": "Puebla", "addressCountry": "MX" },
+                "knowsAbout": [
+                    "Python", "Django", "FastAPI", "Node.js", "scikit-learn", "Pandas",
+                    "Analítica BDC", "Concesionarias automotrices", "Toyota Way"
+                ],
+                "worksFor": { "@id": "__SITE_URL__/#mekanotek" },
+                "sameAs": [
+                    "https://github.com/OMAR57607",
+                    "https://www.facebook.com/share/18gQBhdY94/"
+                ]
+            }
         ]
     }
     </script>
@@ -118,12 +128,12 @@
     <!-- Navigation Header -->
     <header class="main-header" id="header-nav">
         <div class="header-container">
-            <a href="#inicio" class="logo-wrapper" id="logo-link" aria-label="Mekanotek, Omar Fuentes: ir al inicio">
+            <a href="#inicio" class="logo-wrapper" id="logo-link" aria-label="Mekanotek: ir al inicio">
                 <svg class="brand-mark" viewBox="0 0 810 537" aria-hidden="true"><use href="#mk-mark"/></svg>
                 <span class="logo-wordmark" aria-hidden="true">MEKANO<span class="logo-tek">TEK</span></span>
             </a>
             <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
-                <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+                <a href="#sobre-mi" class="nav-link">Historia</a>
                 <a href="#proyectos" class="nav-link">Proyectos</a>
                 <a href="#simulador" class="nav-link">Simulador</a>
                 <a href="#ingenieria" class="nav-link">Ingeniería</a>
@@ -171,17 +181,21 @@
                     <span class="badge-location"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Puebla, México</span>
                 </p>
                 <h1 class="hero-title fade-in-up">
-                    <span class="hero-name"><span class="hero-line"><span class="hero-word">Omar</span></span> <span class="hero-line"><span class="hero-word tek">Fuentes</span></span></span>
-                    <span class="hero-role">Full Stack Developer <span class="amp">&amp;</span> Data/ML Analyst</span>
+                    <span class="hero-name"><span class="hero-line"><span class="hero-word">Mekano</span><span class="hero-word tek">tek</span></span></span>
+                    <span class="hero-role"><span>Sistemas web</span> <span>Datos</span> <span>Machine learning</span></span>
                 </h1>
+                <p class="hero-byline fade-in-up">
+                    <span class="hero-byline-mark" aria-hidden="true"></span>
+                    <span>por <strong>Omar Fuentes</strong>, Full Stack Developer &amp; Data/ML Analyst</span>
+                </p>
                 <p class="hero-desc fade-in-up">
-                    Creo <strong>sistemas web y herramientas de datos</strong> que resuelven problemas reales de un negocio. Trabajo dentro del taller de servicio de una agencia Toyota, así que construyo desde la operación: mis sistemas <strong>se usan a diario</strong> para cotizar, agendar citas y dar seguimiento a clientes.
+                    Mekanotek crea <strong>sistemas web y herramientas de datos</strong> que resuelven problemas reales de un negocio. Detrás está Omar Fuentes, que trabaja dentro del taller de servicio de una agencia Toyota: cada sistema se construye desde la operación y <strong>se usa a diario</strong> para cotizar, agendar citas y dar seguimiento a clientes.
                 </p>
                 <div class="hero-actions fade-in-up">
                     <a href="#proyectos" class="btn btn-primary" id="btn-view-projects">
                         Ver proyectos <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                     </a>
-                    <a href="https://wa.me/522227703715?text=Hola%20Omar%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20platicar%20de%20un%20proyecto." class="btn btn-secondary" id="btn-hero-whatsapp" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/522227703715?text=Hola%20Omar%2C%20vi%20el%20sitio%20de%20Mekanotek%20y%20me%20gustar%C3%ADa%20platicar%20de%20un%20proyecto." class="btn btn-secondary" id="btn-hero-whatsapp" target="_blank" rel="noopener noreferrer">
                         <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Escríbeme por WhatsApp
                     </a>
                     <a href="https://github.com/OMAR57607" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
@@ -273,7 +287,7 @@
         <!-- About Section -->
         <section class="section-container" id="sobre-mi">
             <header class="section-header">
-                <p class="section-tag">Mi historia</p>
+                <p class="section-tag">Quién está detrás</p>
                 <h2 class="section-title">Del piso del taller <span class="tek">al código</span></h2>
                 <p class="section-desc">No desarrollo para la operación desde fuera: trabajo dentro de ella, todos los días.</p>
             </header>
@@ -281,7 +295,7 @@
             <div class="about-wrapper">
                 <div class="about-story">
                     <p class="about-lead">Trabajo en el <strong>piso de una concesionaria Toyota</strong>, en la operación diaria del taller de servicio. Ahí viví de primera mano los cuellos de botella del negocio: cotizaciones que tardaban <strong>hasta 3 horas</strong>, reportes del sistema de la agencia juntados a mano y llamadas de seguimiento sin priorizar.</p>
-                    <p>Aprendí a programar para resolver esos problemas, los míos y los de mi equipo. Cada sistema de este portfolio nació de una necesidad real y hoy <strong>está desplegado</strong> y en uso. El resultado: cotizaciones en <strong>15 minutos promedio</strong> y un incremento estimado de <strong>$1,500 MXN</strong> al ticket promedio por orden.</p>
+                    <p>Aprendí a programar para resolver esos problemas, los míos y los de mi equipo. Cada sistema de Mekanotek nació de una necesidad real y hoy <strong>está desplegado</strong> y en uso. El resultado: cotizaciones en <strong>15 minutos promedio</strong> y un incremento estimado de <strong>$1,500 MXN</strong> al ticket promedio por orden.</p>
                     <p>Mi diferencial es la mezcla: la disciplina operativa de la casa (<strong>Toyota Way, Kodawari, Max Max</strong>) con herramientas modernas de programación y datos (<strong>Python, Django, FastAPI, Pandas</strong>). No traduzco requerimientos: vivo el problema, lo mido y lo automatizo.</p>
                 </div>
                 <ul class="about-highlights">
@@ -921,7 +935,7 @@
 
             <div class="services-cta">
                 <p>¿Tu operación vive alguno de estos cuellos de botella?</p>
-                <a class="btn btn-primary" href="https://wa.me/522227703715?text=Hola%20Omar%2C%20vi%20tu%20portfolio%20y%20me%20interesa%20una%20soluci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" id="btn-services-whatsapp">
+                <a class="btn btn-primary" href="https://wa.me/522227703715?text=Hola%20Omar%2C%20vi%20el%20sitio%20de%20Mekanotek%20y%20me%20interesa%20una%20soluci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" id="btn-services-whatsapp">
                     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Cuéntamelo por WhatsApp
                 </a>
             </div>
@@ -1003,9 +1017,9 @@
             <div class="footer-brand">
                 <svg class="brand-mark" viewBox="0 0 810 537" aria-hidden="true"><use href="#mk-mark"/></svg>
                 <span class="logo-wordmark">MEKANO<span class="logo-tek">TEK</span></span>
-                <span class="footer-role">Omar Fuentes · Full Stack Developer &amp; Data/ML Analyst</span>
+                <span class="footer-role">por Omar Fuentes · Full Stack Developer &amp; Data/ML Analyst</span>
             </div>
-            <p>&copy; 2026 Omar Fuentes · Mekanotek. Todos los derechos reservados.</p>
+            <p>&copy; 2026 Mekanotek · Omar Fuentes. Todos los derechos reservados.</p>
             <p class="footer-legal">Sitio con fines informativos y demostrativos. Las marcas mencionadas pertenecen a sus respectivos titulares.</p>
             <a href="#inicio" class="footer-top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg> Volver arriba</a>
         </div>

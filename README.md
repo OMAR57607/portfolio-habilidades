@@ -1,6 +1,6 @@
-# 🔴 Portfolio Profesional — Omar Fuentes
+# Mekanotek — sitio de Omar Fuentes
 
-> Hoja de presentación profesional: desarrollo full stack, machine learning y analítica de datos, con resultados medidos en la operación real de un taller automotriz.
+> Mekanotek es la marca con la que Omar Fuentes construye sistemas web, machine learning y analítica de datos, con resultados medidos en la operación real de un taller automotriz. La marca protagoniza el sitio; Omar firma como la persona detrás.
 
 Construido con **FastAPI** para servir la capa estática del frontend, con cabeceras de
 seguridad y caché de producción, y preparado para desplegarse en **Railway** mediante
@@ -18,6 +18,7 @@ contenedores **Docker**.
 - **Paleta de comandos (Ctrl/⌘ + K o `/`):** salta a cualquier sección o proyecto, copia el correo, abre WhatsApp o cambia el tema. La búsqueda no distingue mayúsculas ni acentos.
 - **Movimiento con intención:** un solo momento orquestado en la portada (entrada del nombre, las dos mitades del monograma que se encuentran, el engrane que se asienta un diente, barras y conteo de cifras), cápsula de navegación flotante, luz bajo el cursor en las fichas de proyecto y cambio de tema con revelado circular. Sin animaciones en bucle; todo se apaga con `prefers-reduced-motion` y el contenido es visible sin depender del scroll.
 - **Identidad MEKANOTEK, «engrane + circuito»:** el monograma une el naranja del engrane (lo mecánico, la operación del taller) con el cian del circuito (lo digital). Fondo carbón, tipografía Montserrat con el patrón de dos pesos del logotipo (palabra firme en tinta + palabra ligera en cian) y un único adorno: la línea que pasa del naranja al cian y termina en un nodo. En la portada, el engrane se completa detrás de la M con sus mismos 12 dientes. Todos los colores viven en tokens de `variables.css` y cumplen WCAG AA en ambos temas.
+- **Marca como protagonista:** la portada se titula MEKANOTEK (en una línea, como el logotipo) con la firma «por Omar Fuentes» debajo; título de la pestaña, Open Graph y manifiesto llevan la marca, y los datos estructurados describen a Mekanotek como organización con Omar Fuentes como fundador.
 - **Logotipo vectorial:** el monograma está reconstruido como geometría limpia (rectas y arcos medidos sobre el arte original) en `static/brand/`, con versión para fondo oscuro, fondo claro y favicon SVG. El logotipo tiene el texto convertido a trazos, así que no depende de la fuente instalada.
 - **Temas claro / oscuro / sistema:** persistidos en `localStorage` y aplicados antes del primer pintado, sin parpadeo.
 - **Accesible y respetuoso del movimiento:** navegación por teclado, enlace de salto, regiones `aria-live` y soporte de `prefers-reduced-motion`.

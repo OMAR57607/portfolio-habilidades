@@ -48,16 +48,17 @@
     margin-bottom: 26px;
 }
 
-/* El nombre se compone como el logotipo: mayúsculas geométricas, la primera
-   palabra firme en tinta y la segunda ligera en cian */
+/* La marca protagoniza la portada, compuesta como el logotipo en una sola
+   línea: «MEKANO» firme en tinta y «TEK» ligero en cian */
 .hero-name {
     display: block;
     font-family: var(--font-title);
-    font-size: clamp(2.8rem, 8.4vw, 6.6rem);
+    font-size: clamp(2.6rem, 6.6vw, 6rem);
     font-weight: 800;
     line-height: 0.95;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .hero-name .tek {
@@ -79,12 +80,15 @@
     animation: wordRise 1s var(--ease-out) backwards;
 }
 
-.hero-line + .hero-line .hero-word {
+.hero-word + .hero-word {
     animation-delay: 0.12s;
 }
 
 .hero-role {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 0;
     margin-top: 22px;
     color: var(--text-muted);
     font-family: var(--font-title);
@@ -94,10 +98,44 @@
     text-transform: uppercase;
 }
 
-/* El «&» une las dos mitades, como el cruce de la M */
-.hero-role .amp {
-    color: var(--orange-text);
+.hero-role > span {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Separador con el naranja del engrane, como el cruce de la M. Va antes de
+   cada servicio (no después): si la línea se parte, no queda colgando. */
+.hero-role > span + span::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    margin: 0 0.9em 0 0.7em;
+    border-radius: 50%;
+    background: var(--orange-text);
+}
+
+/* Firma: quién está detrás de la marca, precedida por la línea de la firma */
+.hero-byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    color: var(--text-muted);
+    font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+    line-height: 1.45;
+}
+
+.hero-byline strong {
+    color: var(--text-main);
     font-weight: 700;
+}
+
+.hero-byline-mark {
+    width: 40px;
+    height: 2px;
+    flex-shrink: 0;
+    background: var(--signature);
 }
 
 .hero-desc {
@@ -421,6 +459,10 @@
         max-width: 260px;
     }
 
+    .hero-name {
+        font-size: clamp(2.4rem, 11.5vw, 5.4rem);
+    }
+
     .hero-visual-caption {
         display: none;
     }
@@ -459,7 +501,11 @@
     }
 
     .hero-mark {
-        max-width: 200px;
+        max-width: 150px;
+    }
+
+    .hero-role {
+        letter-spacing: 0.14em;
     }
 }
 

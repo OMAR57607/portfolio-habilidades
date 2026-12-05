@@ -85,6 +85,7 @@
 }
 
 .hero-title.fade-in-up { animation-delay: 0.08s; }
+.hero-byline.fade-in-up { animation-delay: 0.12s; }
 .hero-desc.fade-in-up { animation-delay: 0.16s; }
 .hero-actions.fade-in-up { animation-delay: 0.24s; }
 .impact-band.fade-in-up { animation-delay: 0.3s; }
